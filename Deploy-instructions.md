@@ -1,7 +1,7 @@
 
 # Amazon AWS Setup
 
-The following instructions set up an ordinary ubuntu linux AWS instance to serve the MetaXcan Web App. The underlying PostGRES database is installed within the instance.
+The following instructions set up an ordinary ubuntu linux AWS instance to serve the MetaXcan Web App. The underlying PostGRES database should be installed within the instance.
 
 Assume that lines prefixed with **$** symbol denote an ordinary bash shell, **(.venv)$** deonte a virtual env shell, and **>** denotes a running python session.
 
