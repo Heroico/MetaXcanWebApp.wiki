@@ -2,3 +2,27 @@ Metaxcan Web Application needs users to enter information concerning the format 
 
 Here are some examples of how to describe them, based on some common GWAS data.
 
+Take in mind that MetaXcan needs to figure out the Z-score of GWAS betas; so, it would need a **p-value** and either of the following: **beta**, **beta sign**, or **odd ratio**.
+
+# Plink `assoc` files
+
+These GWAS files have a header and look similar to:
+
+```
+         SNP  A1  A2     FRQ    INFO    BETA      SE       P
+    rs940550   C   T  0.1522  0.9890 2985.6704 2857.8777   0.299
+   rs6650104   A   G  0.0000  0.0000      NA      NA      NA
+...
+...
+```
+
+In order for MetaXcan to be able to parse the file, you need to specify **BETA** columns and **P** columns.
+
+| **Parameter** | **Value** | **explanation** |
+| --- | --- | --- |
+| **Beta Column Name** | `BETA` | |
+| **SNP Column Name** | `SNP` | Default UI value |
+| **Other Allele Column Name** | `A1` | Default UI value |
+| **Effect Allele Column Name** | `A2` | Default UI Value |
+| **Files Are Gzip Compressed** | Checked | |
+![Image of plink example](https://github.com/Heroico/MetaXcanWebApp/blob/master/doc/example_plink.png)
