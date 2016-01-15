@@ -2,7 +2,7 @@ Metaxcan Web Application needs users to enter information concerning the format 
 
 Here are some examples of how to describe them, based on some common GWAS data.
 
-Take in mind that MetaXcan needs to figure out the Z-score of GWAS betas; so, it would need a **p-value** and either of the following: **beta**, **beta sign**, or **odd ratio**.
+Bear in mind that MetaXcan needs to figure out the Z-score of GWAS betas; so, it would need a **p-value** and either of the following: **beta**, **beta sign**, or **odd ratio**.
 
 # Plink `assoc` files
 
@@ -16,7 +16,7 @@ These GWAS files are gzip compressed and have a header and look similar to:
 ...
 ```
 
-In order for MetaXcan to be able to parse the file, you need to specify **BETA** columns and **P** columns.
+In order for MetaXcan to be able to parse the file, a user needs to specify **BETA** columns and **P** columns.
 
 | **Parameter** | **Value** | **explanation** |
 | --- | --- | --- |
@@ -32,13 +32,14 @@ In order for MetaXcan to be able to parse the file, you need to specify **BETA**
 
 # MAGIC consortium.
 
-Suppose that you have a GWAS set of files like *Magic* Consortium's.
+Suppose that a user has a GWAS set of gzipped files like *Magic* Consortium's.
 
 ```
 snp     effect_allele   other_allele    maf     effect  stderr  pvalue
 rs10    a       c       .123    1.23e-03 1.23e-02 .9999
 ....
 ```
+Then, a user would have to set:
 
 | **Parameter** | **Value** | **explanation** |
 | --- | --- | --- |
@@ -50,3 +51,23 @@ rs10    a       c       .123    1.23e-03 1.23e-02 .9999
 | **Files Are Gzip Compressed** | Checked | |
 | **Column Separator** | Any Whitespace | |
 
+# Example CSV
+
+Suppose now that a user has plain CSV files with the following information:
+```
+OrigSNPname,Chromosome,Position,Effect,Baseline,OR,SE,pvalue
+rs58108140,1,10583,A,G,0.96099,0.08405,0.5265
+...
+```
+
+Then, to parse the files, the following would have to be set:
+
+| **Parameter** | **Value** | **explanation** |
+| --- | --- | --- |
+| **P-Value Column Name** | `pvalue` | |
+| **Odd Ratio Column Name** | `OR` | |
+| **SNP Column Name** | `OrigSNPName` | |
+| **Other Allele Column Name** | `Baseline` | |
+| **Effect Allele Column Name** | `Effect` | |
+| **Files Are Gzip Compressed** | **Unchecked** | |
+| **Column Separator** | Comma | |
