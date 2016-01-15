@@ -6,7 +6,7 @@ Take in mind that MetaXcan needs to figure out the Z-score of GWAS betas; so, it
 
 # Plink `assoc` files
 
-These GWAS files have a header and look similar to:
+These GWAS files are gzipped compressed and have a header and look similar to:
 
 ```
          SNP  A1  A2     FRQ    INFO    BETA      SE       P
@@ -26,4 +26,25 @@ In order for MetaXcan to be able to parse the file, you need to specify **BETA**
 | **Other Allele Column Name** | `A1` | Default UI value |
 | **Effect Allele Column Name** | `A2` | Default UI Value |
 | **Files Are Gzip Compressed** | Checked | |
+
 ![Image of plink example](https://github.com/Heroico/MetaXcanWebApp/blob/master/doc/example_plink.png)
+
+# MAGIC consortium.
+
+Suppose that you have a GWAS set of files like *Magic* Consortium's.
+
+```
+snp     effect_allele   other_allele    maf     effect  stderr  pvalue
+rs10    a       c       .123    1.23e-03 1.23e-02 .9999
+....
+```
+
+| **Parameter** | **Value** | **explanation** |
+| --- | --- | --- |
+| **P-Value Column Name** | `pvalue` | |
+| **Beta Column Name** | `effect` | |
+| **SNP Column Name** | `snp` | |
+| **Other Allele Column Name** | `other_allele` | |
+| **Effect Allele Column Name** | `effect_allele` | |
+| **Files Are Gzip Compressed** | Checked | 
+
