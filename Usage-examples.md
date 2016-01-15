@@ -20,6 +20,7 @@ In order for MetaXcan to be able to parse the file, you need to specify **BETA**
 
 | **Parameter** | **Value** | **explanation** |
 | --- | --- | --- |
+| **P-Value Column Name** | `P` | |
 | **Beta Column Name** | `BETA` | |
 | **SNP Column Name** | `SNP` | Default UI value |
 | **Other Allele Column Name** | `A1` | Default UI value |
