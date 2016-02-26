@@ -220,6 +220,14 @@ priority=1000
 ```bash
 $ cp celery.confd /etc/supervisor/conf.d/celery.conf
 ```
+
+The celery process is run and stopped with:
+
+```bash
+$ sudo supervisorctl stop celery
+$ sudo supervisorctl start celery  
+```
+
 ### Almost Done!
 
 Now configure Apache to run the Web App:
